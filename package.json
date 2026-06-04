@@ -1,0 +1,66 @@
+{
+  "name": "@thalam/ai-sdk-provider",
+  "version": "0.1.0",
+  "description": "Vercel AI SDK provider for thalam. — one OpenAI-compatible endpoint for every leading AI model (text, image, video).",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --clean",
+    "test": "node --experimental-vm-modules tests/smoke.test.mjs"
+  },
+  "keywords": [
+    "ai",
+    "ai-sdk",
+    "vercel",
+    "thalam",
+    "openai-compatible",
+    "llm",
+    "gateway"
+  ],
+  "homepage": "https://www.thalam.ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thalam-ai/ai-sdk-provider.git"
+  },
+  "bugs": {
+    "url": "https://github.com/thalam-ai/ai-sdk-provider/issues"
+  },
+  "author": "thalam. <press@thalam.ai>",
+  "engines": {
+    "node": ">=18"
+  },
+  "peerDependencies": {
+    "ai": "^5.0.0 || ^6.0.0",
+    "zod": "^3.0.0"
+  },
+  "peerDependenciesMeta": {
+    "ai": { "optional": false }
+  },
+  "dependencies": {
+    "@ai-sdk/openai-compatible": "^2.0.0",
+    "@ai-sdk/provider": "^3.0.0",
+    "@ai-sdk/provider-utils": "^4.0.0"
+  },
+  "devDependencies": {
+    "tsup": "^8.0.0",
+    "typescript": "^5.0.0",
+    "zod": "^3.23.0"
+  }
+}
